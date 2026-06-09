@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>統測英文科字彙單題練習</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    /* 自訂平滑過渡 */
+    .transition-all-300 {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen font-sans transition-colors duration-300">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white font-bold text-lg shadow-md shadow-indigo-200 dark:shadow-none">
+          A
+        </span>
+        <div>
+          <h1 class="font-bold text-base md:text-lg tracking-tight">統測英文科字彙練習</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">114 ~ 115 學年度精選單題</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-3">
+        <!-- 深淺色模式切換 -->
+        <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors duration-200" aria-label="切換主題">
+          <!-- 太陽圖示 -->
+          <svg id="sunIcon" class="w-5 h-5 text-amber-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 12.728A9 9 0 1111.36 3.47m1.24 12.3c.092.054.19.088.292.099h.002"/></svg>
+          <!-- 月亮圖示 -->
+          <svg id="moonIcon" class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    
+    <!-- 1. 歡迎與說明頁面 -->
+    <div id="welcomeView" class="max-w-2xl mx-auto bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 md:p-10 shadow-xl shadow-slate-100/50 dark:shadow-none text-center transition-all duration-300">
+      <div class="inline-flex p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 mb-6">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+        </svg>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight mb-4">
+        準備好開始練習了嗎？
+      </h2>
+      <p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+        本線上測驗整合了最新 114 與 115 學年度統測英文試題中的「第一大題字彙單題」，共計 20 題。每題配分為 5 分，總分 100 分。作答完畢後將為您即時分析弱點並提供極為詳細的繁體中文逐題解說！
+      </p>
+      
+      <div class="grid grid-cols-3 gap-4 mb-8 text-left">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+          <span class="block text-xs text-slate-500 dark:text-slate-400">總題數</span>
+          <span class="text-xl font-bold text-indigo-600 dark:text-indigo-400">20 題</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+          <span class="block text-xs text-slate-500 dark:text-slate-400">總分</span>
+          <span class="text-xl font-bold text-emerald-600 dark:text-emerald-400">100 分</span>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+          <span class="block text-xs text-slate-500 dark:text-slate-400">每題</span>
+          <span class="text-xl font-bold text-amber-600 dark:text-amber-400">5 分</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-semibold rounded-xl shadow-lg shadow-indigo-200 dark:shadow-none transition-all duration-150 text-base">
+        開始線上測驗
+      </button>
+    </div>
+
+    <!-- 2. 測驗主介面 -->
+    <div id="quizView" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-8">
+      
+      <!-- 左側/中間：題目作答卡片 -->
+      <div class="lg:col-span-3 space-y-6">
+        <!-- 進度與計時器列 -->
+        <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 p-4 md:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4 transition-colors duration-300">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+              進度 <span id="progressText">1 / 20</span>
+            </span>
+            <div class="w-32 md:w-48 bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="progressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 5%;"></div>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
+            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="timerText" class="font-mono">00:00</span>
+          </div>
+        </div>
+
+        <!-- 題目內容卡片 -->
+        <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 md:p-8 shadow-md transition-all duration-300 min-h-[350px] flex flex-col justify-between">
+          <div>
+            <!-- 題目類型標籤 -->
+            <div class="mb-4">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 uppercase tracking-wider" id="questionTypeLabel">
+                字彙選擇題
+              </span>
+            </div>
+            
+            <!-- 題目內文 -->
+            <h3 id="questionTitle" class="text-lg md:text-xl font-bold leading-relaxed mb-6 text-slate-900 dark:text-white">
+              <!-- 題目會動態載入 -->
+            </h3>
+
+            <!-- 選項列表 -->
+            <div id="optionsContainer" class="space-y-3.5 mb-8">
+              <!-- 選項按鈕會動態載入 -->
+            </div>
+          </div>
+
+          <!-- 底部切換按鈕 -->
+          <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-6">
+            <button id="prevBtn" class="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-900 active:scale-95 disabled:opacity-40 disabled:pointer-events-none transition-all duration-150 font-medium">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              上一題
+            </button>
+            
+            <button id="nextBtn" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition-all duration-150 font-medium">
+              下一題
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：題目跳轉與提交面板 -->
+      <div class="lg:col-span-1 space-y-6">
+        <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 shadow-sm transition-colors duration-300">
+          <h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">題目通訊板</h4>
+          
+          <!-- 題號網格 -->
+          <div class="grid grid-cols-5 gap-2 mb-6" id="navGrid">
+            <!-- 1 到 20 題的按鈕會動態生成 -->
+          </div>
+
+          <div class="border-t border-slate-100 dark:border-slate-800 pt-4">
+            <button id="submitTestBtn" class="w-full py-3 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold rounded-xl shadow-lg shadow-rose-100 dark:shadow-none transition-all duration-150">
+              提交答案
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. 測驗結果報告與逐題詳解 -->
+    <div id="resultView" class="hidden space-y-8 max-w-4xl mx-auto">
+      <!-- 總分卡片 -->
+      <div class="bg-white dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 p-8 shadow-xl text-center transition-colors duration-300 relative overflow-hidden">
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-2xl"></div>
+
+        <h2 class="text-xl font-bold text-slate-500 dark:text-slate-400 mb-2">測驗結果</h2>
+        
+        <!-- 分數顯示 -->
+        <div class="inline-flex items-baseline gap-1 mb-6">
+          <span id="finalScore" class="text-7xl font-black text-indigo-600 dark:text-indigo-400 leading-none">0</span>
+          <span class="text-xl font-medium text-slate-400">/ 100 分</span>
+        </div>
+
+        <p id="evaluationMsg" class="text-lg font-bold text-slate-700 dark:text-slate-200 mb-6"></p>
+
+        <!-- 基本數據摘要 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto mb-8">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            <span class="block text-xs text-slate-500 dark:text-slate-400">答對題數</span>
+            <span id="correctCountText" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0 / 20 題</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            <span class="block text-xs text-slate-500 dark:text-slate-400">答錯題數</span>
+            <span id="wrongCountText" class="text-lg font-bold text-rose-600 dark:text-rose-400">0 題</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            <span class="block text-xs text-slate-500 dark:text-slate-400">答題率</span>
+            <span id="answeredPercentageText" class="text-lg font-bold text-indigo-600 dark:text-indigo-400">100%</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            <span class="block text-xs text-slate-500 dark:text-slate-400">測驗時間</span>
+            <span id="timeSpentText" class="text-lg font-bold text-amber-600 dark:text-amber-400">00:00</span>
+          </div>
+        </div>
+
+        <button id="restartBtn" class="px-6 py-2.5 border border-indigo-600 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 font-semibold rounded-xl transition-all duration-150">
+          重新挑戰
+        </button>
+      </div>
+
+      <!-- 逐題詳細解析清單 -->
+      <div class="space-y-6">
+        <h3 class="text-xl font-bold flex items-center gap-2">
+          <span class="h-6 w-2 rounded-full bg-indigo-600"></span>
+          逐題詳解與檢討
+        </h3>
+
+        <div id="detailedReviewContainer" class="space-y-6">
+          <!-- 逐題詳解卡片會動態加載到這裡 -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 確認提交表單 Modal (自訂) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-100 dark:border-slate-800 p-6 max-w-sm w-full shadow-2xl transition-all duration-300 transform scale-95 opacity-0" id="modalCard">
+      <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-3">確認提交測驗？</h4>
+      <p id="modalMsg" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">您還有未答完的題目，確認現在就要提交並結束測驗嗎？</p>
+      <div class="flex items-center gap-3 justify-end">
+        <button id="modalCancelBtn" class="px-4 py-2 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium">
+          返回繼續作答
+        </button>
+        <button id="modalConfirmBtn" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-semibold">
+          確定提交
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-20 border-t border-slate-200/80 dark:border-slate-800 py-8 bg-white dark:bg-slate-950/50 transition-colors duration-300 text-center">
+    <p class="text-xs text-slate-400 dark:text-slate-500">114-115 學年度統一入學測驗英文科複習工具</p>
+  </footer>
+
+  <!-- JavaScript 邏輯 -->
+  <script>
+    // 20 題統測題目資料庫 (直接承接 Canvas 的題目架構)
+    const examQuestions = [
+      {
+        num: 1,
+        question: "This child is using colored chalks to _______ pictures on a blank piece of paper.",
+        options: ["(A) draw", "(B) heat", "(C) mail", "(D) type"],
+        correctIndex: 0,
+        explanation: "句意為「這孩子正用彩色粉筆在空白紙上畫畫。」(A) draw 畫圖；(B) heat 加熱；(C) mail 郵寄；(D) type 打字。根據語意，故選 (A)。"
+      },
+      {
+        num: 2,
+        question: "The room was so _______ that I couldn’t even find space for these new chairs.",
+        options: ["(A) available", "(B) crowded", "(C) empty", "(D) positive"],
+        correctIndex: 1,
+        explanation: "句意為「房間太擁擠了，我甚至找不到空間放這些新椅子。」(A) 可用的/有空的；(B) 擁擠的；(C) 空的；(D) 積極的/正面的。因後半句提到「找不到空間」，故選 (B) 擁擠的。"
+      },
+      {
+        num: 3,
+        question: "Many people have climbed the main _______ of Mount Jade in Taiwan, which is the highest point on the island.",
+        options: ["(A) base", "(B) peak", "(C) shore", "(D) valley"],
+        correctIndex: 1,
+        explanation: "句意為「許多人攀登過台灣玉山的主峰，那是島上的最高點。」(A) base 底部/基部；(B) peak 山峰/頂點；(C) shore 海岸；(D) valley 山谷。對應後半句的 highest point (最高點)，故選 (B)。"
+      },
+      {
+        num: 4,
+        question: "After looking at his grandfather’s _______ on the wall, John was happy to discover that his grandfather and he really looked alike.",
+        options: ["(A) cattle", "(B) jewelry", "(C) portrait", "(D) whistle"],
+        correctIndex: 2,
+        explanation: "句意為「看著牆上祖父的畫像後，約翰很高興地發現他和祖父長得很像。」(A) cattle 牛群；(B) jewelry 珠寶；(C) portrait 肖像/畫像；(D) whistle 哨子。能掛在牆上且能看出長相的為肖像，故選 (C)。"
+      },
+      {
+        num: 5,
+        question: "It is risky for people to touch plants in rainforests because some plants can be _______ to humans.",
+        options: ["(A) fashionable", "(B) jealous", "(C) poisonous", "(D) reasonable"],
+        correctIndex: 2,
+        explanation: "句意為「人們觸碰雨林中的植物是有風險的，因為有些植物對人類是有毒的。」(A) fashionable 流行的；(B) jealous 嫉妒的；(C) poisonous 有毒的；(D) reasonable 合理的。觸碰不明植物的風險通常來自其毒性，故選 (C)。"
+      },
+      {
+        num: 6,
+        question: "Governments have the _______ to punish people who drink and drive.",
+        options: ["(A) authority", "(B) bargain", "(C) courtesy", "(D) infection"],
+        correctIndex: 0,
+        explanation: "句意為「政府有權力懲罰酒後駕車的人。」(A) authority 權力/當局；(B) bargain 交易/便宜貨；(C) courtesy 禮貌；(D) infection 感染。依法懲處屬於政府的權限，故選 (A)。"
+      },
+      {
+        num: 7,
+        question: "During the night, the sensor lights in the park will _______ turn on by themselves when someone is passing by.",
+        options: ["(A) automatically", "(B) organically", "(C) productively", "(D) selfishly"],
+        correctIndex: 0,
+        explanation: "句意為「在夜間，當有人經過時，公園裡的感應燈會自動亮起。」(A) automatically 自動地；(B) organically 有機地；(C) productively 有生產力地；(D) selfishly 自私地。感應燈的特性為自動感應開啟，故選 (A)。"
+      },
+      {
+        num: 8,
+        question: "Chen Chieh-hsien ( 陳傑憲 ) _______ the WBSC Premier12 2024 MVP ( Most Valuable Player ) due to his magnificent performance.",
+        options: ["(A) was named after", "(B) made fun of", "(C) was in charge of", "(D) stood out as"],
+        correctIndex: 3,
+        explanation: "句意為「陳傑憲因為其出色的表現，脫穎而出成為 2024 年 WBSC 世界棒球 12 強賽的 MVP（最有價值球員）。」(A) was named after 以...命名；(B) made fun of 嘲笑/取笑；(C) was in charge of 負責管理；(D) stood out as 脫穎而出成為。根據語意，故選 (D)。"
+      },
+      {
+        num: 9,
+        question: "Mary came to me and introduced herself again. Apparently, she thought that I had forgotten her name.",
+        options: ["(A) actively", "(B) entirely", "(C) internally", "(D) obviously"],
+        correctIndex: 3,
+        explanation: "本題為同義詞替換。句意為「瑪麗走向我並再次自我介紹。顯然地，她以為我忘了她的名字。」畫線字 Apparently 意為「顯然地」。(A) actively 積極地；(B) entirely 完全地；(C) internally 內部地；(D) obviously 明顯地/顯然地。故選 (D)。"
+      },
+      {
+        num: 10,
+        question: "My sister decided to abandon her old habits and start a fresh chapter in her life.",
+        options: ["(A) bring about", "(B) carry on", "(C) give up", "(D) run into"],
+        correctIndex: 2,
+        explanation: "本題為同義詞替換。句意為「我妹妹決定放棄舊習慣，開始人生的新篇章。」畫線字 abandon 意為「放棄」。(A) bring about 引起/導致；(B) carry on 繼續；(C) give up 放棄；(D) run into 偶遇/撞見。故選 (C)。"
+      },
+      {
+        num: 11,
+        question: "These clothes are still _______, so you need to hang them in the sun to remove the water.",
+        options: ["(A) bare", "(B) dry", "(C) thin", "(D) wet"],
+        correctIndex: 3,
+        explanation: "句意為「這些衣服還是濕的，所以你需要把它們晾在陽光下以去除水分。」(A) bare 裸露的；(B) dry 乾的；(C) thin 薄的；(D) wet 濕的。需要去除水分代表衣服的狀態是濕的，故選 (D)。"
+      },
+      {
+        num: 12,
+        question: "Wang Guan-hong ( 王冠閎 ) , Taiwan’s “Butterfly King,” began his swimming journey in the third grade when he _______ the school’s swimming team.",
+        options: ["(A) blocked", "(B) joined", "(C) pulled", "(D) rented"],
+        correctIndex: 1,
+        explanation: "句意為「台灣的『蝶王』王冠閎在三年級時加入了學校的游泳隊，開始了他的游泳生涯。」(A) blocked 阻擋；(B) joined 加入；(C) pulled 拉；(D) rented 租借。參加球隊或隊伍應使用 join，故選 (B)。"
+      },
+      {
+        num: 13,
+        question: "The teacher treats all her students _______, giving every student the same opportunity to succeed.",
+        options: ["(A) carelessly", "(B) equally", "(C) instantly", "(D) silently"],
+        correctIndex: 1,
+        explanation: "句意為「這位老師平等地對待她所有的學生，給每個學生相同的成功機會。」(A) carelessly 粗心地；(B) equally 平等地；(C) instantly 立即地；(D) silently 沉默地。後半句提到 same opportunity (相同的機會)，對應 equally，故選 (B)。"
+      },
+      {
+        num: 14,
+        question: "With a calm, beautiful beach just within walking distance, this hotel is a _______ place to relax.",
+        options: ["(A) difficult", "(B) fearful", "(C) rocky", "(D) suitable"],
+        correctIndex: 3,
+        explanation: "句意為「只要步行就能抵達平靜美麗的海灘，這家飯店是個適合放鬆的地方。」(A) difficult 困難的；(B) fearful 可怕的；(C) rocky 多岩石的；(D) suitable 適合的。擁有美麗海灘的飯店自然是適合放鬆之處，故選 (D)。"
+      },
+      {
+        num: 15,
+        question: "In order to _______ more customers, the bakery café offers a 20 % discount on each cup of coffee for three days.",
+        options: ["(A) attract", "(B) blame", "(C) excuse", "(D) prevent"],
+        correctIndex: 0,
+        explanation: "句意為「為了吸引更多顧客，這家烘焙咖啡館連續三天提供每杯咖啡八折的優惠。」(A) attract 吸引；(B) blame 責備；(C) excuse 原諒/藉口；(D) prevent 預防。打折的目的即是為了吸引顧客，故選 (A)。"
+      },
+      {
+        num: 16,
+        question: "Weather forecasts for one or two days ahead are quite _______, providing correct weather information most of the time.",
+        options: ["(A) accurate", "(B) doubtful", "(C) false", "(D) inferior"],
+        correctIndex: 0,
+        explanation: "句意為「提前一兩天的天氣預報相當準確，大部分時間都能提供正確的天氣資訊。」(A) accurate 準確的；(B) doubtful 令人懷疑的；(C) false 錯誤的；(D) inferior 劣等的。後半句提到 correct (正確的)，對應 accurate，故選 (A)。"
+      },
+      {
+        num: 17,
+        question: "Amy was certain that she had a high fever after measuring her body _______.",
+        options: ["(A) existence", "(B) image", "(C) structure", "(D) temperature"],
+        correctIndex: 3,
+        explanation: "句意為「艾美在量了體溫之後，確定自己發高燒了。」(A) existence 存在；(B) image 影像/形象；(C) structure 結構；(D) temperature 溫度。body temperature 為固定搭配，意指「體溫」，故選 (D)。"
+      },
+      {
+        num: 18,
+        question: "When the award presenter _______ Shu Qi ( 舒淇 ) as the winner of the Best Director Award at the 30th Busan International Film Festival ( 釜山影展 ) , the audience stood up and clapped their hands.",
+        options: ["(A) announced", "(B) circulated", "(C) inspected", "(D) preserved"],
+        correctIndex: 0,
+        explanation: "句意為「當頒獎人宣布舒淇為第 30 屆釜山國際影展最佳導演獎得主時，觀眾起立鼓掌。」(A) announced 宣布；(B) circulated 循環/流通；(C) inspected 檢查；(D) preserved 保存。頒獎人揭曉得主的動作為宣布，故選 (A)。"
+      },
+      {
+        num: 19,
+        question: "When buying a car, those who want to save money will pick a used one because it is a more affordable option.",
+        options: ["(A) choice", "(B) material", "(C) quantity", "(D) sample"],
+        correctIndex: 0,
+        explanation: "本題為同義詞替換。句意為「買車時，想省錢的人會挑選二手車，因為這是一個更負擔得起的選擇。」畫線字 option 意為「選擇」。(A) choice 選擇；(B) material 材料；(C) quantity 數量；(D) sample 樣本。故選 (A)。"
+      },
+      {
+        num: 20,
+        question: "Tim was extremely moved by the eight-part polyphony ( 八部合音 ) of the Bunun people ( 布農族 ) , and he dreamed of singing with them on stage one day.",
+        options: ["(A) angrily", "(B) bravely", "(C) deeply", "(D) openly"],
+        correctIndex: 2,
+        explanation: "本題為同義詞替換。句意為「提姆被布農族的八部合音極度感動，他夢想著有一天能和他們一起在舞台上唱歌。」畫線字 extremely 意為「極度地/非常地」。(A) angrily 生氣地；(B) bravely 勇敢地；(C) deeply 深深地/極度地；(D) openly 公開地。此處表達深受感動，故選 (C)。"
+      }
+    ];
+
+    // 狀態管理變數
+    let currentQuestionIndex = 0;
+    let userAnswers = Array(examQuestions.length).fill(null); // 紀錄使用者的選擇，null 代表未作答
+    let timerInterval = null;
+    let secondsElapsed = 0;
+
+    // DOM 元素選取
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    
+    const welcomeView = document.getElementById('welcomeView');
+    const quizView = document.getElementById('quizView');
+    const resultView = document.getElementById('resultView');
+    
+    const startBtn = document.getElementById('startBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitTestBtn = document.getElementById('submitTestBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const timerText = document.getElementById('timerText');
+    const questionTitle = document.getElementById('questionTitle');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const navGrid = document.getElementById('navGrid');
+    
+    const finalScore = document.getElementById('finalScore');
+    const evaluationMsg = document.getElementById('evaluationMsg');
+    const correctCountText = document.getElementById('correctCountText');
+    const wrongCountText = document.getElementById('wrongCountText');
+    const answeredPercentageText = document.getElementById('answeredPercentageText');
+    const timeSpentText = document.getElementById('timeSpentText');
+    const detailedReviewContainer = document.getElementById('detailedReviewContainer');
+    
+    const confirmModal = document.getElementById('confirmModal');
+    const modalCard = document.getElementById('modalCard');
+    const modalMsg = document.getElementById('modalMsg');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+
+    // 1. Theme 切換邏輯 (Light/Dark)
+    // 預設採用作業系統偏好，或本機儲存設定
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+      sunIcon.classList.remove('hidden');
+      moonIcon.classList.add('hidden');
+    } else {
+      document.documentElement.classList.remove('dark');
+      sunIcon.classList.add('hidden');
+      moonIcon.classList.remove('hidden');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+    });
+
+    // 2. 測驗初始化與計時器
+    startBtn.addEventListener('click', startQuiz);
+    
+    function startQuiz() {
+      welcomeView.classList.add('hidden');
+      quizView.classList.remove('hidden');
+      
+      currentQuestionIndex = 0;
+      userAnswers = Array(examQuestions.length).fill(null);
+      secondsElapsed = 0;
+      
+      initNavGrid();
+      loadQuestion(currentQuestionIndex);
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerText.textContent = "00:00";
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+        const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+        timerText.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+    }
+
+    // 3. 題號跳轉通訊板動態生成
+    function initNavGrid() {
+      navGrid.innerHTML = '';
+      examQuestions.forEach((_, i) => {
+        const btn = document.createElement('button');
+        btn.id = `nav-btn-${i}`;
+        btn.textContent = i + 1;
+        btn.className = `h-10 w-10 text-sm font-bold rounded-lg flex items-center justify-center border transition-all duration-150 ${getNavBtnClass(i)}`;
+        btn.addEventListener('click', () => {
+          currentQuestionIndex = i;
+          loadQuestion(i);
+        });
+        navGrid.appendChild(btn);
+      });
+    }
+
+    // 動態判斷導覽題號按鈕樣式
+    function getNavBtnClass(index) {
+      if (index === currentQuestionIndex) {
+        return 'border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-100 dark:shadow-none';
+      }
+      if (userAnswers[index] !== null) {
+        return 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-950 dark:bg-indigo-950/40 dark:text-indigo-400';
+      }
+      return 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800';
+    }
+
+    // 4. 載入單一題目
+    function loadQuestion(index) {
+      const qData = examQuestions[index];
+      
+      // 更新標題與進度
+      questionTitle.textContent = `${qData.num}. ${qData.question}`;
+      progressText.textContent = `${index + 1} / ${examQuestions.length}`;
+      
+      // 更新進度條
+      const percent = ((index + 1) / examQuestions.length) * 100;
+      progressBar.style.width = `${percent}%`;
+
+      // 判斷是否為同義字替換題 (通常包含單純的單字替換說明)
+      const isSynonym = qData.explanation.includes("同義詞替換");
+      document.getElementById('questionTypeLabel').textContent = isSynonym ? '同義詞替換題' : '字彙選擇題';
+
+      // 生成選項
+      optionsContainer.innerHTML = '';
+      qData.options.forEach((opt, optIdx) => {
+        const button = document.createElement('button');
+        button.className = `w-full p-4 rounded-xl text-left border flex items-center justify-between group transition-all duration-150 font-medium ${getOptionClass(index, optIdx)}`;
+        
+        // 選項文字
+        const textSpan = document.createElement('span');
+        textSpan.textContent = opt;
+        textSpan.className = 'text-sm md:text-base';
+        button.appendChild(textSpan);
+
+        // 勾選圓圈 Indicator
+        const indicator = document.createElement('span');
+        indicator.className = `h-5 w-5 rounded-full border flex items-center justify-center shrink-0 ml-3 transition-colors duration-150 ${getOptionIndicatorClass(index, optIdx)}`;
+        if (userAnswers[index] === optIdx) {
+          indicator.innerHTML = '<span class="h-2.5 w-2.5 rounded-full bg-white"></span>';
+        }
+        button.appendChild(indicator);
+
+        // 點擊事件
+        button.addEventListener('click', () => {
+          selectAnswer(index, optIdx);
+        });
+
+        optionsContainer.appendChild(button);
+      });
+
+      // 更新上、下一題按鈕狀態
+      prevBtn.disabled = (index === 0);
+      if (index === examQuestions.length - 1) {
+        nextBtn.innerHTML = '看最後一題';
+        nextBtn.disabled = true;
+        nextBtn.classList.add('opacity-40', 'pointer-events-none');
+      } else {
+        nextBtn.innerHTML = `下一題 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-40', 'pointer-events-none');
+      }
+
+      // 更新題號通訊板的焦點樣式
+      updateNavGridStyles();
+    }
+
+    // 取得選項卡片的 CSS Class
+    function getOptionClass(qIdx, optIdx) {
+      if (userAnswers[qIdx] === optIdx) {
+        return 'border-indigo-600 bg-indigo-50/60 text-indigo-900 dark:border-indigo-400 dark:bg-indigo-950/40 dark:text-indigo-200';
+      }
+      return 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300';
+    }
+
+    // 取得選項圓框 Indicator 的 CSS Class
+    function getOptionIndicatorClass(qIdx, optIdx) {
+      if (userAnswers[qIdx] === optIdx) {
+        return 'border-indigo-600 bg-indigo-600 dark:border-indigo-400 dark:bg-indigo-400';
+      }
+      return 'border-slate-300 group-hover:border-slate-400 dark:border-slate-700 dark:group-hover:border-slate-500';
+    }
+
+    // 選擇答案動作
+    function selectAnswer(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      // 重新載入目前題目來更新按鈕狀態
+      loadQuestion(qIdx);
+      
+      // 自動在 300 毫秒後跳下一題，優化答題節奏
+      if (qIdx < examQuestions.length - 1) {
+        setTimeout(() => {
+          // 確保在延遲內使用者沒有切換題目
+          if (currentQuestionIndex === qIdx) {
+            currentQuestionIndex++;
+            loadQuestion(currentQuestionIndex);
+          }
+        }, 300);
+      }
+    }
+
+    // 重新繪製整個導覽格點
+    function updateNavGridStyles() {
+      examQuestions.forEach((_, i) => {
+        const btn = document.getElementById(`nav-btn-${i}`);
+        if (btn) {
+          btn.className = `h-10 w-10 text-sm font-bold rounded-lg flex items-center justify-center border transition-all duration-150 ${getNavBtnClass(i)}`;
+        }
+      });
+    }
+
+    // 上下一題按鈕事件
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        loadQuestion(currentQuestionIndex);
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestionIndex < examQuestions.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion(currentQuestionIndex);
+      }
+    });
+
+    // 5. 自訂 Modal 控制 logic (不使用 alert)
+    function showModal(msg, onConfirm) {
+      modalMsg.textContent = msg;
+      confirmModal.classList.remove('hidden');
+      setTimeout(() => {
+        modalCard.classList.remove('scale-95', 'opacity-0');
+        modalCard.classList.add('scale-100', 'opacity-100');
+      }, 50);
+
+      // 解除綁定舊的 Event Listener
+      const newConfirmBtn = modalConfirmBtn.cloneNode(true);
+      modalConfirmBtn.parentNode.replaceChild(newConfirmBtn, modalConfirmBtn);
+      
+      newConfirmBtn.addEventListener('click', () => {
+        closeModal();
+        onConfirm();
+      });
+    }
+
+    function closeModal() {
+      modalCard.classList.remove('scale-100', 'opacity-100');
+      modalCard.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        confirmModal.classList.add('hidden');
+      }, 200);
+    }
+
+    modalCancelBtn.addEventListener('click', closeModal);
+
+    // 6. 提交考卷與結果計算
+    submitTestBtn.addEventListener('click', () => {
+      // 檢查是否有未作答題目
+      const unansweredCount = userAnswers.filter(ans => ans === null).length;
+      
+      if (unansweredCount > 0) {
+        showModal(`您還有 ${unansweredCount} 題尚未作答，確定要現在提交測驗並查看分數與解析嗎？`, submitQuiz);
+      } else {
+        showModal("確定完成測驗並送出答案嗎？", submitQuiz);
+      }
+    });
+
+    function submitQuiz() {
+      stopTimer();
+      quizView.classList.add('hidden');
+      resultView.classList.remove('hidden');
+
+      // 計算總得分
+      let score = 0;
+      let correctCount = 0;
+      
+      examQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) {
+          score += 5;
+          correctCount++;
+        }
+      });
+
+      const wrongCount = examQuestions.length - correctCount;
+      const totalCount = examQuestions.length;
+      const answeredCount = userAnswers.filter(ans => ans !== null).length;
+      const answeredPercentage = Math.round((answeredCount / totalCount) * 100);
+
+      // 動態渲染數據
+      finalScore.textContent = score;
+      correctCountText.textContent = `${correctCount} / ${totalCount} 題`;
+      wrongCountText.textContent = `${wrongCount} 題`;
+      answeredPercentageText.textContent = `${answeredPercentage}%`;
+      
+      // 計算時間
+      const mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+      const secs = (secondsElapsed % 60).toString().padStart(2, '0');
+      timeSpentText.textContent = `${mins}:${secs}`;
+
+      // 評價訊息
+      let msg = "";
+      if (score === 100) {
+        msg = "🎉 滿分！太厲害了，所有的單字您都已經完美掌握！";
+      } else if (score >= 80) {
+        msg = "🌟 優秀！實力非常堅強，距離滿分只有一步之遙！";
+      } else if (score >= 60) {
+        msg = "👍 及格！基本字彙掌握得不錯，看過解析後一定會更進步！";
+      } else {
+        msg = "📚 加油！多練習幾遍，仔細閱讀解析，英文實力將大幅躍升！";
+      }
+      evaluationMsg.textContent = msg;
+
+      // 生成詳解檢討清單
+      buildDetailedReview();
+    }
+
+    // 7. 生成逐題詳解卡片
+    function buildDetailedReview() {
+      detailedReviewContainer.innerHTML = '';
+      
+      examQuestions.forEach((q, idx) => {
+        const isUserCorrect = (userAnswers[idx] === q.correctIndex);
+        const userSelectedText = userAnswers[idx] !== null ? q.options[userAnswers[idx]] : "未作答";
+        const correctText = q.options[q.correctIndex];
+        
+        const card = document.createElement('div');
+        card.className = `p-6 rounded-2xl border transition-all duration-300 ${
+          isUserCorrect 
+            ? 'border-emerald-100 bg-emerald-50/20 dark:border-emerald-950/40 dark:bg-emerald-950/10' 
+            : 'border-rose-100 bg-rose-50/10 dark:border-rose-950/40 dark:bg-rose-950/5'
+        }`;
+
+        // 標題 (題號 + 題目 + 對錯 Label)
+        const headerDiv = document.createElement('div');
+        headerDiv.className = "flex items-start justify-between gap-4 mb-4";
+        
+        const titleContainer = document.createElement('div');
+        titleContainer.className = "space-y-1";
+        
+        const numLabel = document.createElement('span');
+        numLabel.textContent = `第 ${q.num} 題`;
+        numLabel.className = "text-xs font-bold text-slate-400 dark:text-slate-500 block uppercase";
+        titleContainer.appendChild(numLabel);
+
+        const titleText = document.createElement('h4');
+        titleText.textContent = q.question;
+        titleText.className = "text-base md:text-lg font-bold text-slate-800 dark:text-slate-200";
+        titleContainer.appendChild(titleText);
+        
+        headerDiv.appendChild(titleContainer);
+
+        // 答題結果徽章
+        const badge = document.createElement('span');
+        badge.className = `px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
+          isUserCorrect 
+            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400' 
+            : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-400'
+        }`;
+        badge.textContent = isUserCorrect ? '答對' : '答錯';
+        headerDiv.appendChild(badge);
+        
+        card.appendChild(headerDiv);
+
+        // 顯示選項與使用者作答
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 md:grid-cols-2 gap-3 mb-4";
+
+        q.options.forEach((opt, optIdx) => {
+          const optDiv = document.createElement('div');
+          optDiv.className = `p-3 rounded-xl border text-sm flex items-center justify-between ${
+            optIdx === q.correctIndex 
+              ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-semibold' 
+              : optIdx === userAnswers[idx] 
+                ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-300 font-semibold'
+                : 'border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400'
+          }`;
+          
+          const optText = document.createElement('span');
+          optText.textContent = opt;
+          optDiv.appendChild(optText);
+
+          // 標記選取狀態
+          if (optIdx === q.correctIndex) {
+            optDiv.innerHTML += `<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">正確答案</span>`;
+          } else if (optIdx === userAnswers[idx]) {
+            optDiv.innerHTML += `<span class="text-xs bg-rose-600 text-white px-2 py-0.5 rounded font-bold">您的選擇</span>`;
+          }
+
+          grid.appendChild(optDiv);
+        });
+        card.appendChild(grid);
+
+        // 如果未作答，顯示提示
+        if (userAnswers[idx] === null) {
+          const unansweredHint = document.createElement('p');
+          unansweredHint.className = "text-xs font-semibold text-rose-500 mb-3";
+          unansweredHint.textContent = "⚠️ 您在本次測驗中未作答此題。";
+          card.appendChild(unansweredHint);
+        }
+
+        // 繁體中文詳解解說卡
+        const explanationBox = document.createElement('div');
+        explanationBox.className = "p-4 rounded-xl bg-slate-100/60 dark:bg-slate-900/80 border border-slate-200/50 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 leading-relaxed";
+        explanationBox.innerHTML = `<strong class="text-indigo-600 dark:text-indigo-400 block mb-1">💡 詳解：</strong>${q.explanation}`;
+        card.appendChild(explanationBox);
+
+        detailedReviewContainer.appendChild(card);
+      });
+    }
+
+    // 8. 重新開始挑戰
+    restartBtn.addEventListener('click', () => {
+      resultView.classList.add('hidden');
+      welcomeView.classList.remove('hidden');
+    });
+
+  </script>
+</body>
+</html>
